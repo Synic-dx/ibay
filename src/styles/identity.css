@@ -502,6 +502,9 @@ button.mayu:hover { background: var(--surface-2); }
   mix-blend-mode: multiply;
 }
 :root { --amb-1: rgba(2,120,140,.20); --amb-2: rgba(232,160,70,.24); --amb-3: rgba(40,175,160,.16); --amb-grain: .14; }
+.ambient canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s var(--ease); }
+.ambient.gl-on canvas { opacity: 1; }
+.ambient.gl-on i, .ambient.gl-on .grain { display: none; }
 [data-theme=dark] {
 
   --amb-1: rgba(46,167,179,.22); --amb-2: rgba(204,138,58,.13); --amb-3: rgba(70,110,190,.16); --amb-grain: .5;
