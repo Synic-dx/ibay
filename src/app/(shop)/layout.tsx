@@ -16,12 +16,14 @@ import { MessagingDock } from "@/features/chat/dock";
 import { MayuLauncher } from "@/features/mayu/mayu-sheet";
 import { RealtimePings } from "@/features/chat/realtime-pings";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { AmbientBg } from "@/components/ambient-bg";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
   const viewer = await getViewer();
   const [categories, collections, live] = await Promise.all([getCategories(), getCollections(), getLiveItems(viewer)]);
   return (
     <div id="shell">
+      <AmbientBg />
       <Suspense fallback={<div className="dh" style={{ height: 122 }} />}>
         <DesktopHeader categories={categories} collections={collections} drops={live.drops} auctions={live.auctions} />
       </Suspense>

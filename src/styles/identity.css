@@ -203,8 +203,8 @@ h3 { font-size: 15px; font-weight: 600; }
 
 /* ---------- Desktop header: one quiet bar, then text links ---------- */
 @media (min-width: 1080px) {
-  .dh { box-shadow: 0 1px 0 var(--line); background: var(--bg); }
-  .dh-top { background: var(--bg); }
+  .dh { box-shadow: 0 1px 0 var(--line); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+  .dh-top { background: transparent; }
   .dh-top .dh-in { height: 68px; gap: 16px; }
   .dloc { border-radius: 8px; }
   .dloc .icon { color: var(--ink-3); }
@@ -217,8 +217,8 @@ h3 { font-size: 15px; font-weight: 600; }
   .dsell { min-height: 38px; padding: 0 14px; border-radius: 8px; background: var(--ink); color: var(--bg); }
   .dsell:hover { background: #000; }
   [data-theme=dark] .dsell:hover { background: #fff; }
-  .dcats { background: var(--bg); border-top: 1px solid var(--line); }
-  [data-theme=dark] .dcats { background: var(--bg); }
+  .dcats { background: transparent; border-top: 1px solid var(--line); }
+  [data-theme=dark] .dcats { background: transparent; }
   .dcats .dh-in { height: 44px; mask-image: none; -webkit-mask-image: none; }
   .dcats .dall { background: transparent !important; color: var(--ink) !important; font-weight: 600; padding: 6px 10px 6px 0; margin-right: 8px; border-radius: 0; }
   .dcats .dall .icon:first-child { display: none; }
@@ -477,3 +477,36 @@ button.mayu:hover { background: var(--surface-2); }
 .ibay-toast [data-button] { color: #9AD7DE !important; font-weight: 500 !important; }
 [data-theme=dark] .ibay-toast { background: #EFE9DE !important; color: #1F1B16 !important; }
 [data-theme=dark] .ibay-toast [data-button] { color: #02505F !important; }
+
+/* ---------- Ambient background ---------- */
+#shell { background: transparent !important; isolation: isolate; }
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+.ambient i {
+  position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
+  will-change: transform;
+  animation: amb-drift 46s var(--ease) infinite alternate;
+}
+.ambient .a1 { top: -30vmax; left: -18vmax; background: radial-gradient(closest-side, var(--amb-1), transparent 72%); }
+.ambient .a2 { top: 10vmax; right: -28vmax; background: radial-gradient(closest-side, var(--amb-2), transparent 72%); animation-duration: 58s; animation-delay: -12s; }
+.ambient .a3 { bottom: -38vmax; left: 18vmax; background: radial-gradient(closest-side, var(--amb-3), transparent 72%); animation-duration: 64s; animation-delay: -30s; }
+@keyframes amb-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(9vmax, 6vmax, 0) scale(1.08); }
+  66% { transform: translate3d(-6vmax, 10vmax, 0) scale(.94); }
+  100% { transform: translate3d(5vmax, -6vmax, 0) scale(1.04); }
+}
+/* Fine paper grain, static, so the light reads as falling on a surface. */
+.ambient .grain {
+  position: absolute; inset: 0; opacity: var(--amb-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+:root { --amb-1: rgba(2,120,140,.20); --amb-2: rgba(232,160,70,.24); --amb-3: rgba(40,175,160,.16); --amb-grain: .14; }
+[data-theme=dark] {
+
+  --amb-1: rgba(46,167,179,.22); --amb-2: rgba(204,138,58,.13); --amb-3: rgba(70,110,190,.16); --amb-grain: .5;
+}
+[data-theme=dark] .ambient .grain { mix-blend-mode: soft-light; filter: invert(1); }
+/* Phone top bars sit over the light too. */
+.tb { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+@media (prefers-reduced-motion: reduce) { .ambient i { animation: none; } }
