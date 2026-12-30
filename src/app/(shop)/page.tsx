@@ -1,9 +1,10 @@
 /**
  * FEATURE: Home (the store, open to everyone) [RUBRIC:DATA-DISPLAY] [RUBRIC:RESPONSIVE]
- * WHAT: hero carousel + side cards, "Ending soon" board, reassurance strip,
- *       category tiles (desktop) / stories (phone), "Shop by moment",
- *       rails (Big brands, Preprocess, Gym Corner, Novels & manga, Rent don't buy),
- *       "People are looking for" and "Fresh near you".
+ * WHAT: stories (phone), the hero with its "just listed" shop window, the
+ *       "Ending soon" board, how buying works here, category tiles (desktop),
+ *       "You looked at these", "Shop by moment", the rails (deals, getups, gym,
+ *       reads, rentals), the sell / ask band, "People are looking for" and
+ *       "Fresh near you".
  */
 import Link from "@/components/ui/link";
 import { Icon } from "@/components/ui/icon";
@@ -11,7 +12,9 @@ import { Avatar } from "@/components/brand";
 import { RootBar, SearchPill } from "@/components/shell/mobile-bars";
 import { LiveStrip } from "@/components/shell/live-strip";
 import { HostelButton } from "@/features/home/hostel-button";
-import { HeroCarousel, HeroSide } from "@/features/home/hero";
+import { AskBand, Hero } from "@/features/home/hero";
+import { RecentRail } from "@/features/home/recent-rail";
+import { SplitHeading } from "@/components/motion/split-heading";
 import { EndingBoard } from "@/features/home/ending-board";
 import { CategoryPic } from "@/features/home/category-pic";
 import { MomentRail } from "@/features/home/moment-rail";
@@ -60,6 +63,14 @@ export default async function HomePage() {
   const deals = act.filter((l) => l.mode === "sell" && l.brand && (offPct(l.price, l.mrp) ?? 0) >= 45).sort((a, b) => (offPct(b.price, b.mrp) ?? 0) - (offPct(a.price, a.mrp) ?? 0));
   const rent = act.filter((l) => l.mode === "rent" && ["appliances", "exam", "gadgets", "travel", "events", "sports"].includes(l.categoryId));
   const fresh = [...act].sort((a, b) => near(b) - near(a) || b.createdAt.localeCompare(a.createdAt)).slice(0, 10);
+  // The hero's shop window: the newest things with a real photo, one per seller
+  // so a single big lister can't fill it.
+  const seen = new Set<string>();
+  const justListed = [...act]
+    .filter((l) => l.photo && l.mode !== "drop")
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .filter((l) => (seen.has(l.seller.id) ? false : (seen.add(l.seller.id), true)))
+    .slice(0, 5);
   const topRequest = [...requests].sort((a, b) => b.votes - a.votes)[0] ?? null;
   const countBy = new Map<string, number>();
   for (const l of catalogue) countBy.set(l.categoryId, (countBy.get(l.categoryId) ?? 0) + 1);
@@ -90,7 +101,7 @@ export default async function HomePage() {
         <HostelButton />
         <SearchPill />
       </RootBar>
-      <main className="withtabs">
+      <main className="withtabs home">
         <nav className="stories" aria-label="Quick categories">
           {STORIES.map(([k, n, hot, href]) => (
             <Link key={k} className={`story ${hot ? "hot" : ""}`} href={href}>
@@ -102,38 +113,29 @@ export default async function HomePage() {
           ))}
         </nav>
 
-        <section className="sec herogrid" style={{ marginTop: 14 }}>
-          <HeroCarousel />
-          <HeroSide topRequest={topRequest} openRequests={requests.length} pendingRatings={pending} />
-        </section>
+        <Hero window={justListed} total={catalogue.length} live={{ auctions: live.auctions.length, drops: live.drops.length }} />
 
         <EndingBoard drops={live.drops} auctions={live.auctions} allDrops={live.allDrops} />
 
-        <div className="vprops">
+        <section className="sec promises" aria-label="How buying works here">
           {(
             [
-              ["shield", "Only IIM Indore", "Every account is a verified @iimidr.ac.in email"],
-              ["wallet", "Pay at handover", "UPI or cash when you meet. Nothing charged online"],
-              ["pin", "Pickup from your hostel", "Filter by your hostel and walk over"],
-              ["star", "Ratings after every deal", "Both sides rate, and it builds their Feather score"],
+              ["Only IIM Indore", "Every account is a verified @iimidr.ac.in email"],
+              ["Pay at handover", "UPI or cash when you meet. Nothing is charged online"],
+              ["Pickup from your hostel", "Filter by your hostel and walk over"],
+              ["Ratings after every deal", "Both sides rate, and it builds their Feather score"],
             ] as const
-          ).map(([i, t, d]) => (
-            <div className="vp" key={t}>
-              <Icon name={i} />
-              <span>
-                <b>{t}</b>
-                <span>{d}</span>
-              </span>
+          ).map(([t, d]) => (
+            <div className="pr" key={t}>
+              <b>{t}</b>
+              <span>{d}</span>
             </div>
           ))}
-        </div>
+        </section>
 
         <section className="sec dcatsec">
           <div className="sh">
-            <h2>
-              <Icon name="grid" />
-              Shop by category
-            </h2>
+            <SplitHeading text="Shop by category" />
             <Link href="/explore">
               All categories
               <Icon name="chev" />
@@ -146,11 +148,13 @@ export default async function HomePage() {
                   <CategoryPic c={c} />
                 </span>
                 <b>{c.short}</b>
-                <span className="xs faint">{countBy.get(c.id) ?? 0} items</span>
+                <span className="xs faint mono">{countBy.get(c.id) ?? 0} items</span>
               </Link>
             ))}
           </div>
         </section>
+
+        <RecentRail />
 
         <MomentRail moments={moments} />
 
@@ -160,14 +164,13 @@ export default async function HomePage() {
         <ProductRail icon="book" title="Novels, comics & manga" sub="Buy or rent by the week" items={act.filter((l) => l.categoryId === "reads")} more="/browse?cat=reads" />
         <ProductRail icon="repeat" title="Rent, don't buy" sub="Coolers, calculators, speakers, suits" items={rent} more="/browse?modes=rent" />
 
+        <AskBand topRequest={topRequest} openRequests={requests.length} pendingRatings={pending} />
+
         <RequestRail requests={requests.slice(0, 8)} />
 
         <section className="sec">
           <div className="sh">
-            <h2>
-              <Icon name="pin" />
-              {viewer ? `Fresh in ${viewer.hostel} and around` : "Fresh on campus"}
-            </h2>
+            <SplitHeading text={viewer ? `Fresh in ${viewer.hostel} and around` : "Fresh on campus"} />
           </div>
           <div className="g2">
             {fresh.map((l) => (
@@ -179,9 +182,6 @@ export default async function HomePage() {
             <Icon name="arrow" />
           </Link>
         </section>
-        <p className="faint xs" style={{ textAlign: "center", marginTop: 26 }}>
-          i-bay · IIM Indore&apos;s campus marketplace · pay at handover, nothing charged online
-        </p>
       </main>
     </>
   );

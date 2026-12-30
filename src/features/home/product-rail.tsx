@@ -7,6 +7,7 @@
 import Link from "@/components/ui/link";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { Icon } from "@/components/ui/icon";
+import { SplitHeading } from "@/components/motion/split-heading";
 import { ProductCard } from "@/features/listings/components/product-card";
 import type { ListingCard } from "@/features/listings/types";
 
@@ -18,7 +19,8 @@ type Props = {
   more: string;
 };
 
-export function ProductRail({ icon, title, sub, items, more }: Props) {
+/** `icon` is kept for callers but no longer drawn: section titles carry no icons in the new identity. */
+export function ProductRail({ title, sub, items, more }: Props) {
   const railRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -65,10 +67,7 @@ export function ProductRail({ icon, title, sub, items, more }: Props) {
   return (
     <section className="sec">
       <div className="sh">
-        <h2>
-          <Icon name={icon} />
-          {title}
-        </h2>
+        <SplitHeading text={title} />
         <div className="sh-actions">
           <Link href={more}>
             See all

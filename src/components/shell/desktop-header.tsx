@@ -3,7 +3,7 @@
  * FEATURE: Desktop header (>= 1080px) [RUBRIC:RESPONSIVE]
  * WHAT: Classic e-commerce header like Amazon / Flipkart:
  *   row 1: logo, "Meet at <hostel>", search with a Material-style category menu,
- *          Account, Saved, Chats, Alerts, Sell and the theme toggle (far right)
+ *          Account, Map, Saved, Bag, Chats, Alerts, Sell and the theme toggle (far right)
  *   row 2: "All categories" mega menu + quick category links
  *   row 3: the LIVE ticker
  * Hidden below 1080px by CSS (phones and tablets use the top bar + tab bar).
@@ -16,6 +16,7 @@ import { Icon } from "@/components/ui/icon";
 import { Avatar, Peacock, Wordmark } from "@/components/brand";
 import { useApp } from "@/components/app-context";
 import { ThemeToggle } from "./theme-toggle";
+import { BagLink } from "@/features/bag/add-to-bag";
 import { LiveStrip } from "./live-strip";
 import { HostelSheet } from "./hostel-sheet";
 import { UspNavChips } from "./usp-nav";
@@ -211,6 +212,7 @@ export function DesktopHeader({ categories, collections, drops, auctions }: Prop
               <span>Saved</span>
               {viewer && counts.saved > 0 && <i className="cnt">{counts.saved}</i>}
             </Link>
+            <BagLink className="dact-b" withLabel />
             <Link className="dact-b" href="/messages" onClick={gated("Sign in to chat with buyers and sellers", "/messages")}>
               <Icon name="chat" />
               <span>Chats</span>

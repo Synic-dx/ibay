@@ -13,6 +13,7 @@ import { Icon } from "@/components/ui/icon";
 import { Avatar, Peacock, Wordmark } from "@/components/brand";
 import { useApp } from "@/components/app-context";
 import { ThemeToggle } from "./theme-toggle";
+import { BagLink } from "@/features/bag/add-to-bag";
 
 export function RootBar({ children }: { children?: ReactNode }) {
   const { viewer, counts, openAuth, setDrawerOpen, flags } = useApp();
@@ -26,6 +27,7 @@ export function RootBar({ children }: { children?: ReactNode }) {
           <Peacock size={30} />
           <Wordmark size={23} />
         </Link>
+        <BagLink className="ib" />
         {viewer ? (
           <>
             <Link className="ib" href="/notifications" aria-label="Notifications">
@@ -74,7 +76,7 @@ export function SubBar({ title, sub, actions, backHref = "/" }: { title: ReactNo
   );
 }
 
-const HIDE_TABS = [/^\/item\//, /^\/messages\/.+/, /^\/sell/, /^\/listings\/.+\/edit/, /^\/requests\/.+/, /^\/login/];
+const HIDE_TABS = [/^\/bag/, /^\/item\//, /^\/messages\/.+/, /^\/sell/, /^\/listings\/.+\/edit/, /^\/requests\/.+/, /^\/login/];
 
 export function TabBar() {
   const { viewer, counts, openAuth } = useApp();

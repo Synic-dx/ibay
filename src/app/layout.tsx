@@ -1,15 +1,16 @@
 /**
  * FEATURE: Root layout
- * WHAT: Fonts (Inter for UI, Plus Jakarta Sans for display, JetBrains Mono for labels/numbers), theme
+ * WHAT: Fonts (Instrument Sans for UI, Instrument Serif for big headlines, JetBrains Mono for figures), theme
  *       (next-themes on data-theme, light by default; dark only after the toggle; no flash), toasts, and the
  *       client app context (who is signed in, header counts, feature flags).
  */
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import { AppProvider } from "@/components/app-context";
 import { QueryProvider } from "@/components/query-provider";
+import { BagProvider } from "@/features/bag/bag-context";
 import { NavProgress } from "@/components/ui/nav-progress";
 import { getViewer } from "@/lib/auth/session";
 import { userChannel } from "@/lib/auth/ticket";
@@ -17,16 +18,19 @@ import { googleEnabled } from "@/lib/auth";
 import { getCounts } from "@/features/shell/queries";
 import "./globals.css";
 
-const inter = Inter({
+// Instrument Sans for the interface, Instrument Serif for large headlines only,
+// JetBrains Mono for prices, counts and pickup tags.
+const ui = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-ui",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: "400",
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -53,7 +57,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#02505F",
+  themeColor: "#F6F4EF",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -64,7 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     captchaOff: process.env.CAPTCHA_PROVIDER === "off",
   };
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${ui.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <NavProgress />
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
@@ -89,7 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             counts={counts}
             flags={flags}
           >
-            {children}
+            <BagProvider>{children}</BagProvider>
             <Toaster position="bottom-center" toastOptions={{ className: "ibay-toast", duration: 4000 }} />
           </AppProvider>
           </QueryProvider>

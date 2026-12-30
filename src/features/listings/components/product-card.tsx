@@ -3,7 +3,7 @@
  * FEATURE: Product card [RUBRIC:DATA-DISPLAY]
  * WHAT: The raised card used in every grid and rail: photo tile, deal badge,
  *       age badge, heart, title, price line, "Price dropped" and the seller's
- *       hostel + trust in words.
+ *       pickup tag (hostel) + trust in words, and the add-to-bag square.
  * GUESTS: tapping the card or the heart opens the sign-in modal instead.
  */
 import Link from "@/components/ui/link";
@@ -15,6 +15,7 @@ import { fmt } from "@/lib/format";
 import { findNearestResidence, getResidenceCoordinates, calculateDistanceMeters } from "@/features/map/proximity";
 import { triggerHaptic } from "@/lib/haptics";
 import { toggleSave } from "../actions/save";
+import { AddToBag } from "@/features/bag/add-to-bag";
 import type { ListingCard } from "../types";
 import { AgeBadge, ModeBadge, PhotoTile, PriceDrop, PriceLine, TrustLine } from "./parts";
 
@@ -85,6 +86,7 @@ export function ProductCard({ l, preview = false }: { l: ListingCard; preview?: 
             <Icon name="heart" />
           </button>
         )}
+        {!preview && <AddToBag l={l} look="mini" />}
       </PhotoTile>
       <div className="bd">
         <div className="tt">
@@ -97,15 +99,8 @@ export function ProductCard({ l, preview = false }: { l: ListingCard; preview?: 
         <PriceLine l={l} />
         <PriceDrop l={l} />
         <div className="who">
-          {near ? (
-            <span className="near">
-              <Icon name="pin" />
-              Your hostel
-            </span>
-          ) : (
-            effectiveHostel
-          )}{" "}
-          · <TrustLine plume={l.seller.plume} ratedDeals={l.seller.ratedDeals} deals={false} />
+          <span className={`ptag ${near ? "near" : ""}`}>{near ? "Your hostel" : effectiveHostel}</span>
+          <TrustLine plume={l.seller.plume} ratedDeals={l.seller.ratedDeals} deals={false} />
         </div>
       </div>
     </article>

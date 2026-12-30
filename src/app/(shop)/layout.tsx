@@ -2,7 +2,7 @@
  * FEATURE: Shop layout (every page except /login)
  * WHAT: Desktop header + category bar + LIVE ticker, the page, the footer,
  *       the phone tab bar and drawer, the sign-in modal, the messaging dock
- *       and Mayu. Pages render their own phone top bar (RootBar or SubBar).
+ *       Mayu and the smooth-scroll engine. Pages render their own phone top bar (RootBar or SubBar).
  */
 import { Suspense } from "react";
 import { getViewer } from "@/lib/auth/session";
@@ -15,6 +15,7 @@ import { AuthModal } from "@/features/auth/auth-modal";
 import { MessagingDock } from "@/features/chat/dock";
 import { MayuLauncher } from "@/features/mayu/mayu-sheet";
 import { RealtimePings } from "@/features/chat/realtime-pings";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
   const viewer = await getViewer();
@@ -34,6 +35,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <MessagingDock />
       <MayuLauncher />
       <RealtimePings />
+      <SmoothScroll />
     </div>
   );
 }

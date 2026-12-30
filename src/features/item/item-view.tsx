@@ -14,6 +14,8 @@
 import Link from "@/components/ui/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useMemo, useTransition, useRef } from "react";
+import { AddToBag } from "@/features/bag/add-to-bag";
+import { useBag } from "@/features/bag/bag-context";
 import { toast } from "sonner";
 import { Icon } from "@/components/ui/icon";
 import { Avatar } from "@/components/brand";
@@ -130,6 +132,13 @@ export function ItemView({ l, similar, typical, reviews, reviewCount, categorySh
 
   const available = l.status === "active" || (mine && l.status === "paused");
   const m = ageMonths(l.purchasedOn);
+
+  // Recently viewed (home page rail). Your own listings aren't worth remembering.
+  const { pushRecent } = useBag();
+  useEffect(() => {
+    if (!mine && l.status === "active") pushRecent(l);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per item opened
+  }, [l.id]);
 
   // Live auctions: new bids, your standing and toasts (features/auctions/auction-live.tsx).
   useAuctionLive({ listingId: l.id, enabled: l.mode === "auction", active: l.status === "active", bids: l.bids, viewerId: viewer?.id });
@@ -347,6 +356,7 @@ export function ItemView({ l, similar, typical, reviews, reviewCount, categorySh
       </button>
     );
     secondary = [
+      <AddToBag key="bag" l={l} />,
       <button key="o" type="button" className="btn sec" onClick={gate("Sign in to make an offer", () => setSheet("offer"))}>
         <Icon name="tag" />
         Make an offer
@@ -775,6 +785,7 @@ export function ItemView({ l, similar, typical, reviews, reviewCount, categorySh
             </button>
             {l.mode === "sell" && l.price > 0 ? (
               <>
+                <AddToBag l={l} look="square" />
                 <button type="button" className="btn sec" style={{ padding: "0 16px" }} onClick={gate("Sign in to make an offer", () => setSheet("offer"))}>
                   <Icon name="tag" />
                   Offer

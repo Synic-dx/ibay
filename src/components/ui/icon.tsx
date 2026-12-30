@@ -37,7 +37,7 @@ type Props = { name: IconName; className?: string; strokeWidth?: number; filled?
  * One icon. Decorative by default (aria-hidden); pass `label` when the icon is the only content.
  * @param name prototype icon name, e.g. "hammer"
  */
-export function Icon({ name, className = "icon", strokeWidth = 2, filled = false, label }: Props) {
+export function Icon({ name, className = "icon", strokeWidth = 1.75, filled = false, label }: Props) {
   const C = MAP[name] ?? Package;
   return (
     <C

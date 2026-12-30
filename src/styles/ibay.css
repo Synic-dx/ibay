@@ -1,5 +1,5 @@
 /**
- * FEATURE: i-bay design system (copied from the approved prototype)
+ * FEATURE: i-bay design system (started from the prototype; identity.css redraws it)
  * WHAT: Design tokens (CSS variables) for light and dark themes plus every
  *       component class the prototype uses: raised cards, wells, pills, badges,
  *       the desktop header, the messaging dock, sheets, tables and forms.
@@ -9,46 +9,52 @@
  *   Breakpoints: phone < 720px, tablet 720 to 1079px, desktop >= 1080px.
  */
 :root{
-  --bg:#E3EBED;--surface:#FEFEFE;--surface-2:#F4F7F8;--sunken:#EBF0F1;--photo:#EEF3F4;
-  --line:rgba(2,32,38,.10);--line-2:rgba(2,32,38,.16);
-  --ink:#20373C;--ink-2:#3F6068;--ink-3:#567379;
-  --brand:#02505F;--brand-hover:#02637A;--brand-ink:#02637A;--brand-soft:rgba(2,99,122,.10);--on-brand:#FFFFFF;
-  --mint:#23DFC6;--mint-soft:rgba(35,223,198,.16);--mint-ink:#04695C;--on-mint:#03322B;
-  --good:#15702F;--good-soft:rgba(37,161,73,.13);--bad:#BB2C22;--bad-soft:rgba(223,82,74,.13);--warn:#D99A1B;--warn-soft:rgba(217,154,27,.16);--warn-ink:#7A5610;
-  --glass:color-mix(in srgb,#F9FBFB 78%,transparent);--glass-edge:rgba(255,255,255,.72);
-  --shr:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(2,32,38,.06),0 1px 2px rgba(2,32,38,.10),0 3px 7px -3px rgba(2,32,38,.12);
-  --shw:inset 0 2px 3px rgba(2,32,38,.12),inset 0 0 0 1px rgba(2,32,38,.05),inset 0 -1px 0 rgba(255,255,255,.80);
-  --shg:0 1px 1px rgba(2,32,38,.04),0 4px 10px -4px rgba(2,32,38,.10),0 18px 34px -18px rgba(2,32,38,.22);
-  --btn-sh:0 1px 0 rgba(255,255,255,.18) inset,0 4px 10px -4px rgba(2,80,95,.55);
-  --wash:radial-gradient(120% 60% at 10% -10%,rgba(35,223,198,.14) 0%,transparent 60%),radial-gradient(90% 50% at 100% 0%,rgba(2,80,95,.08) 0%,transparent 58%);
-  --hero:linear-gradient(120deg,#02505F 0%,#02637A 60%,#0A7E88 100%);--hero-ink:#FFFFFF;--hero-ink-2:rgba(255,255,255,.82);
-  --focus:0 0 0 3px rgba(35,223,198,.45);
+  /* Warm paper neutrals (hostel notice board, brown-paper tags). The peacock
+     teal is the one accent; everything else stays quiet so photos carry colour. */
+  --bg:#F6F4EF;--surface:#FFFFFF;--surface-2:#F1EEE8;--sunken:#ECE8E0;--photo:#F1EEE8;
+  --line:rgba(31,27,22,.09);--line-2:rgba(31,27,22,.15);
+  --ink:#1F1B16;--ink-2:#5B5248;--ink-3:#736A5E;
+  --brand:#02505F;--brand-hover:#013F4B;--brand-ink:#02505F;--brand-soft:rgba(2,80,95,.08);--on-brand:#FFFFFF;
+  /* "mint" used to be a second accent. It now folds into the brand so there is only one. */
+  --mint:#02505F;--mint-soft:rgba(2,80,95,.08);--mint-ink:#02505F;--on-mint:#FFFFFF;
+  --good:#1D6B3A;--good-soft:rgba(29,107,58,.09);--bad:#B42318;--bad-soft:rgba(180,35,24,.08);--warn:#B7791F;--warn-soft:rgba(183,121,31,.10);--warn-ink:#7A5212;
+  --glass:color-mix(in srgb,#F6F4EF 88%,transparent);--glass-edge:rgba(31,27,22,.08);
+  /* Depth is a hairline plus a very small neutral shadow, never a glow. */
+  --shr:0 0 0 1px rgba(31,27,22,.08),0 1px 2px rgba(31,27,22,.04);
+  --shw:inset 0 0 0 1px rgba(31,27,22,.10);
+  --shg:0 0 0 1px rgba(31,27,22,.08),0 12px 32px -12px rgba(31,27,22,.16);
+  --btn-sh:none;
+  --wash:none;
+  --hero:#02505F;--hero-ink:#FFFFFF;--hero-ink-2:rgba(255,255,255,.78);
+  --focus:0 0 0 2px var(--bg),0 0 0 4px #02505F;
   --pk:#02505F;--pk2:#02637A;
   --bg-raised:var(--surface-2);--card-bg:var(--surface);--text-muted:var(--ink-2);--brand-pale:var(--brand-soft);
-  --radius-sm:8px;--radius-md:14px;--radius-lg:20px;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;
+  --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 [data-theme=dark]{
-  --bg:#0F1314;--surface:#181E20;--surface-2:#1E2528;--sunken:#121718;--photo:#E4E9EA;
-  --line:rgba(255,255,255,.07);--line-2:rgba(255,255,255,.13);
-  --ink:#E6ECEE;--ink-2:#A8B5B9;--ink-3:#85959A;
-  --brand:#5CC4CF;--brand-hover:#77D0D9;--brand-ink:#7FD1DA;--brand-soft:rgba(92,196,207,.12);--on-brand:#04262B;
-  --mint-soft:rgba(35,223,198,.12);--mint-ink:#5CE3D0;
-  --good:#6FCF8B;--good-soft:rgba(111,207,139,.13);--bad:#FF8A80;--bad-soft:rgba(255,138,128,.13);--warn:#E3AE47;--warn-soft:rgba(227,174,71,.13);--warn-ink:#EAC06B;
-  --glass:color-mix(in srgb,#15191B 84%,transparent);--glass-edge:rgba(255,255,255,.06);
-  --shr:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.45),0 6px 14px -6px rgba(0,0,0,.55);
-  --shw:inset 0 2px 4px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06);
-  --shg:0 0 0 1px rgba(255,255,255,.07),0 20px 40px -16px rgba(0,0,0,.8);
+  --bg:#161513;--surface:#1C1A18;--surface-2:#22201D;--sunken:#12110F;--photo:#EAE6DE;
+  --line:rgba(239,233,222,.08);--line-2:rgba(239,233,222,.14);
+  --ink:#EFE9DE;--ink-2:#AAA398;--ink-3:#8F887D;
+  --brand:#7FCBD4;--brand-hover:#9AD7DE;--brand-ink:#8FD2DA;--brand-soft:rgba(127,203,212,.10);--on-brand:#06272C;
+  --mint:#7FCBD4;--mint-soft:rgba(127,203,212,.10);--mint-ink:#8FD2DA;--on-mint:#06272C;
+  --good:#6FCF97;--good-soft:rgba(111,207,151,.11);--bad:#F28B82;--bad-soft:rgba(242,139,130,.11);--warn:#E3AE47;--warn-soft:rgba(227,174,71,.11);--warn-ink:#EAC06B;
+  --glass:color-mix(in srgb,#161513 88%,transparent);--glass-edge:rgba(239,233,222,.07);
+  --shr:0 0 0 1px rgba(239,233,222,.07);
+  --shw:inset 0 0 0 1px rgba(239,233,222,.09);
+  --shg:0 0 0 1px rgba(239,233,222,.09),0 16px 40px -16px rgba(0,0,0,.7);
   --btn-sh:none;
   --wash:none;
-  --hero:linear-gradient(120deg,#1C2427 0%,#1F282B 100%);--hero-ink:#E6ECEE;--hero-ink-2:#A8B5B9;
+  --hero:#1C1A18;--hero-ink:#EFE9DE;--hero-ink-2:#AAA398;
+  --focus:0 0 0 2px var(--bg),0 0 0 4px #7FCBD4;
   --pk:#2EA7B3;--pk2:#1E8995;
   --bg-raised:var(--surface-2);--card-bg:var(--surface);--text-muted:var(--ink-2);--brand-pale:var(--brand-soft);
   color-scheme:dark;
 }
 
-:root{--outer:#D3DFE2;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);--col:560px;--font-display:var(--font-jakarta,'Plus Jakarta Sans',sans-serif);--font-body:var(--font-inter,'Inter',sans-serif);--font-poppins:var(--font-inter,'Inter',sans-serif)}
-[data-theme=dark]{--outer:#0A0D0E}
+:root{--outer:var(--bg);--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);--col:560px;--font-display:var(--font-jakarta,'Plus Jakarta Sans',sans-serif);--font-body:var(--font-inter,'Inter',sans-serif);--font-poppins:var(--font-inter,'Inter',sans-serif)}
+[data-theme=dark]{--outer:var(--bg)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--font-inter),'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--outer);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overscroll-behavior-y:auto}
