@@ -513,3 +513,13 @@ button.mayu:hover { background: var(--surface-2); }
 /* Phone top bars sit over the light too. */
 .tb { background: color-mix(in srgb, var(--bg) 80%, transparent); }
 @media (prefers-reduced-motion: reduce) { .ambient i { animation: none; } }
+
+/* Concept notice (components/concept-notice.tsx) */
+.concept-notice { display: grid; gap: 12px; }
+.concept-notice p { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.concept-notice .btn { width: 100%; margin-top: 6px; }
+
+/* WHY: .sheet above is shaped for phones (square bottom). On desktop it is a centred box. */
+@media (min-width:1080px) {
+  .sheet { border-radius: 16px; }
+}

@@ -8,6 +8,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
+import { ConceptNotice } from "@/components/concept-notice";
 import { AppProvider } from "@/components/app-context";
 import { QueryProvider } from "@/components/query-provider";
 import { BagProvider } from "@/features/bag/bag-context";
@@ -99,6 +100,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             flags={flags}
           >
             <BagProvider>{children}</BagProvider>
+            <ConceptNotice />
             <Toaster position="bottom-center" toastOptions={{ className: "ibay-toast", duration: 4000 }} />
           </AppProvider>
           </QueryProvider>
