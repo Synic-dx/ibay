@@ -14,7 +14,8 @@ import { getCategories } from "@/features/shell/queries";
 import { listRequests, myRequests } from "@/features/requests/queries";
 import { NewRequestButton, VoteButton } from "@/features/requests/request-ui";
 
-export const metadata: Metadata = { title: "Looking for" };
+// WHY noindex: this page shows students' names, so it stays out of search engines.
+export const metadata: Metadata = { title: "Looking for", robots: { index: false, follow: true } };
 
 const SORTS: [string, string, string][] = [
   ["urgent", "Soonest", "clock"],

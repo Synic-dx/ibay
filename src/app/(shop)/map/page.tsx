@@ -8,7 +8,7 @@ import { SetupNotice } from "@/components/setup-notice";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Campus Map · i-bay",
+  title: "Campus map",
   description: "Explore active listings, food drops, and rentals across IIM Indore student residences on an interactive 3D campus map.",
 };
 

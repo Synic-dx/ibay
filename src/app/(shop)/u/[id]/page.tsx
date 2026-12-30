@@ -18,7 +18,8 @@ import { db } from "@/lib/supabase/server";
 import { MessageButton } from "@/features/profile/message-button";
 import { ReportButton } from "@/features/admin/report-sheet";
 
-export const metadata: Metadata = { title: "Profile" };
+// WHY noindex: this page shows students' names, so it stays out of search engines.
+export const metadata: Metadata = { title: "Profile", robots: { index: false, follow: true } };
 
 export default async function ProfilePage({
   params,

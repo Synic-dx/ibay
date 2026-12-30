@@ -14,7 +14,7 @@ import { Peacock, Wordmark } from "@/components/brand";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { LoginCard } from "./login-card";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: "Sign in", robots: { index: false, follow: true } };
 
 const ERRORS: Record<string, string> = {
   domain: "Only @iimidr.ac.in Google accounts can use i-bay. Try your campus account.",

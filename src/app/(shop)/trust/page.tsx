@@ -5,7 +5,10 @@ import { Peacock } from "@/components/brand";
 import { SubBar } from "@/components/shell/mobile-bars";
 import { getViewer } from "@/lib/auth/session";
 
-export const metadata: Metadata = { title: "How Feather works" };
+export const metadata: Metadata = {
+  title: "How Feather works",
+  description: "Feather is i-bay's trust score. Both people rate each other after every deal, and new members move faster than old ones.",
+};
 
 export default async function TrustPage() {
   const me = await getViewer();

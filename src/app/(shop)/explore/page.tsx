@@ -9,7 +9,10 @@ import { CategoryPic } from "@/features/home/category-pic";
 import { GROUP_ICON, GROUPS, getCategories, getCollections } from "@/features/shell/queries";
 import { RequestLink } from "@/features/requests/request-link";
 
-export const metadata: Metadata = { title: "Explore" };
+export const metadata: Metadata = {
+  title: "Explore",
+  description: "Browse every category on i-bay, the campus marketplace for IIM Indore students.",
+};
 
 const COLL_ICON: Record<string, string> = { starter: "bed", moveout: "pkg", placement: "shirt" };
 

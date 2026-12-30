@@ -24,7 +24,9 @@ const PAGE = 24;
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const s = parseBrowse(await searchParams);
-  return { title: s.q ? `"${s.q}"` : "Browse" };
+  return s.q
+    ? { title: `"${s.q}"`, robots: { index: false, follow: true } }
+    : { title: "Browse", description: "Second hand gadgets, formals, books, manga and more, sold and rented by students at IIM Indore." };
 }
 
 export default async function BrowsePage({ searchParams }: { searchParams: SP }) {

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SubBar } from "@/components/shell/mobile-bars";
 import { BagView } from "@/features/bag/bag-view";
 
-export const metadata: Metadata = { title: "Bag" };
+export const metadata: Metadata = { title: "Bag", robots: { index: false, follow: true } };
 
 export default function BagPage() {
   return (

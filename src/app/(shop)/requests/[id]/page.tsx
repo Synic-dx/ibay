@@ -17,7 +17,8 @@ import { OwnerBar, VoteButton } from "@/features/requests/request-ui";
 import { ReplyActions, ReplyBar } from "@/features/requests/reply-actions";
 import { TrustLine } from "@/features/listings/components/parts";
 
-export const metadata: Metadata = { title: "Request" };
+// WHY noindex: this page shows students' names, so it stays out of search engines.
+export const metadata: Metadata = { title: "Request", robots: { index: false, follow: true } };
 
 export default async function RequestPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

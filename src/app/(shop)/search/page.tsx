@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getCategories } from "@/features/shell/queries";
 import { SearchView } from "./search-view";
 
-export const metadata: Metadata = { title: "Search" };
+export const metadata: Metadata = { title: "Search", robots: { index: false, follow: true } };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams;

@@ -19,7 +19,10 @@ type P = { params: Promise<{ id: string }>; searchParams: Promise<{ sheet?: stri
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { id } = await params;
   const l = await getListingDetail(id, await getViewer());
-  return l ? { title: l.title, description: `${fmt(l.price)} on i-bay, IIM Indore's campus marketplace.` } : { title: "Not found" };
+  // WHY noindex: listings carry the seller's name and hostel and expire quickly. Link previews still work.
+  return l
+    ? { title: l.title, description: `${fmt(l.price)} on i-bay, IIM Indore's campus marketplace.`, robots: { index: false, follow: true } }
+    : { title: "Not found" };
 }
 
 export default async function ItemPage({ params, searchParams }: P) {

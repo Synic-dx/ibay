@@ -42,6 +42,11 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.i-bay.store"),
+  // Resolved against each page's own path, so filter and sort links never count as duplicates.
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "i-bay", locale: "en_IN", url: "./" },
+  twitter: { card: "summary_large_image" },
   title: { default: "i-bay · IIM Indore campus marketplace", template: "%s · i-bay" },
   description: "Buy, rent, bid and grab food drops from people in your own hostel. Only for @iimidr.ac.in accounts.",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
